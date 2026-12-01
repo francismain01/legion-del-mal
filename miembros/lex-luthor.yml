@@ -6,6 +6,7 @@ nombre: "Lex Luthor"
 universo: DC
 rango: "Líder Supremo"
 estado: activo
+mision: "Dominar el mundo y demostrar que la humanidad no necesita a Superman ni a ningún ser con poderes."
 
 perfil:
   identidad_publica: "CEO de LexCorp, multimillonario, filántropo (según él)"
