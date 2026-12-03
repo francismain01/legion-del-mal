@@ -8,7 +8,9 @@
 ![Último commit](https://img.shields.io/github/last-commit/francismain01/legion-del-mal)
 ![Licencia](https://img.shields.io/github/license/francismain01/legion-del-mal?cacheSeconds=60)
 
-# 🦹‍♂️ La Legión del Mal
+# 🦹‍♂️ La Legión del Mal - Desde local
+
+ ### Es un grupo dedicado a aprender Git + GitHub
 
 > _"El mundo no se conquista con fuerza bruta, se conquista con un buen plan y control de versiones con inteligencia."_
 > — Lex Luthor, fundador
