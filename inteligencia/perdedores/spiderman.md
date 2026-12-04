@@ -6,3 +6,13 @@ Es un superhéroe ficticio creado por el escritor Stan Lee y el dibujante Steve 
 - Doctor Octopus
 - Green Goblin
 
+## Información adicional
+Ademas de sus enemigos, Spiderman ha tenido que enfrentarse a varios villanos y organizaciones criminales a lo largo de su carrera como superhéroe. Algunos de los más conocidos incluyen:
+ 
+ ## conocidos
+ - Venom
+ - Sandman 
+ - Electro
+ - Mysterio
+ 
+
