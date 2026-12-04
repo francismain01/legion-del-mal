@@ -14,5 +14,7 @@ Ademas de sus enemigos, Spiderman ha tenido que enfrentarse a varios villanos y 
  - Sandman 
  - Electro
  - Mysterio
+ - Rhino
+ - Lizard
  
 
