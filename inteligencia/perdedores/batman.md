@@ -7,7 +7,7 @@
 
 ---
 
-## Habilidades confirmadas - desde local
+## Habilidades confirmadas - desde local - dos
 
 - Detective de nivel sobrehumano (el mejor del mundo, según Brainiac)
 - Artes marciales: domina 127 estilos de combate
