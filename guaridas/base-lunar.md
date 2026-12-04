@@ -7,7 +7,9 @@
 
 ---
 
-## Descripción general
+## Descripción general - Desde local
+
+- haciendo la tarea1
 
 Base secundaria de la Legión. Construida por Brainiac usando nanotecnología y ampliada por Magneto con metales extraídos del suelo lunar. Originalmente un laboratorio de investigación, ahora es la instalación de desarrollo del Proyecto Satélite Congelador y respaldo si la Fortaleza Prohibida cae.
 
