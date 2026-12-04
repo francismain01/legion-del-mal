@@ -2,7 +2,7 @@
 name: Aydanos a mejorar
 about: Create a report to help us improve
 title: 'Bug: '
-labels: bug, enhancement
+labels: bug, enhancement, Mejora de software
 assignees: francismain01
 type: Bug
 
