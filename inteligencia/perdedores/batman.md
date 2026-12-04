@@ -7,7 +7,9 @@
 
 ---
 
-## Habilidades confirmadas
+## Habilidades confirmadas - desde local
+
+- Haciendo tarea2
 
 - Detective de nivel sobrehumano (el mejor del mundo, según Brainiac)
 - Artes marciales: domina 127 estilos de combate
