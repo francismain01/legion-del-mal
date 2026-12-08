@@ -20,3 +20,16 @@ jobs:
           echo "repo: ${{ github.repository }}"
           echo "sha: ${{ github.sha }}"
           echo "metadata: ${{ toJSON(github) }}"
+      - name: Capacidades del agente
+        run: |
+          echo "Capacidades detectadas"
+          echo "Sistema Operativo"
+          uname -a
+          echo "Habilidades del tecnicas"
+          node --version
+          git --version
+          python3 --version
+      - name: Reconocimiento del terreno
+        run: |
+          echo "Reconocimiento del terreno"
+          ls /
