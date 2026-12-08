@@ -3,7 +3,7 @@ name: Acceso a Fortaleza prohibida
 on: push
 
 jobs:
-  Reporte-de-reclutamiento:
+  Acceso-a-la-base:
     runs-on: ubuntu-latest
     steps:
       - name: El agente llega a la fortaleza
