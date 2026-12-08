@@ -1,0 +1,22 @@
+name: Comunicador de la Legion 
+
+on:
+    workflow_dispatch:
+      inputs:
+        villano:
+          description: "¿Qué villano envía el mensaje?"
+          required: true
+          type: choice
+          options:
+            - "Lex Luthor"
+            - "Brainiac"
+            - "Darkseid"
+            - "Sinestro"
+            - "Black Manta"
+        
+jobs:
+  transmitir-mensaje:
+    runs-on: ubuntu-latest
+  
+    steps:   
+      - uses: actions/checkout@v4
