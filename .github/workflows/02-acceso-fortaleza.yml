@@ -1,0 +1,17 @@
+name: Acceso a Fortaleza prohibida
+
+on: push
+
+jobs:
+  Reporte-de-reclutamiento:
+    runs-on: ubuntu-latest
+    steps:
+      - name: El agente llega a la fortaleza
+        run: |-
+          echo "agente ${{ github.actor }}, y el lider de la Legion del Mal."
+          echo ""
+          echo "Buscar los archivis de la legion del mal"
+          ls -l
+          echo ""
+          echo "pero que paso? no hay nada, la fortaleza esta vacia"
+          
