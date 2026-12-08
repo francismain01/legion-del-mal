@@ -8,3 +8,15 @@ jobs:
     steps:
       - name: El agente se presenta
         run: echo "Soy Lex Luthor, y el lider de la Legion del Mal."
+
+      - name: Reporte de identidad
+        run: |
+          echo "Reporte de identidad"
+          echo "============================="
+          echo ""
+          echo "Nombre clave: ${{ github.actor }}"
+          echo ""
+          echo "Contexto de github"
+          echo "repo: ${{ github.repository }}"
+          echo "sha: ${{ github.sha }}"
+          echo "metadata: ${{ toJSON(github) }}"
