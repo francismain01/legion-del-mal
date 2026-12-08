@@ -1,7 +1,7 @@
 name: Reclutamiento de Agente
 
-on: push
-
+on:
+  workflow_dispatch:
 jobs:
   Reporte-de-reclutamiento:
     runs-on: ubuntu-latest

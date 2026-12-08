@@ -1,7 +1,6 @@
-name: Reclutamiento de Agente
+name: Acceso a Fortaleza prohibida
 
-on:
-    workflow_dispatch:
+on: push
 
 jobs:
   Reporte-de-reclutamiento:
@@ -9,19 +8,19 @@ jobs:
     steps:
       - name: El agente llega a la fortaleza
         run: |
-          echo "agente ${{ github.actor }}, y el lider de la Legion del Mal."
+          echo "agente ${{ github.actor }} llegar a la forteleza"
           echo ""
-          echo "Buscar los archivis de la legion del mal"
+          echo "Buscar los archivos de la legion"
           ls -la
           echo ""
           echo "pero que paso? no hay nada, la fortaleza esta vacia"
 
-      - name: "rainiac desbloquea la bobeda"
+      - name: "Brainiac desbloquea la bobeda"
         uses: actions/checkout@v4
 
       - name: "Ahora si vamos a ver los planes"
         run: |
-            echo "buscar los archivos de la legion del mal"
+            echo "buscar los archivos de la legion"
             ls -la
             echo ""
             echo "Funciona!!!"
