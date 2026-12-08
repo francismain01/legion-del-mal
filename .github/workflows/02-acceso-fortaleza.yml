@@ -1,17 +1,36 @@
 name: Acceso a Fortaleza prohibida
 
-on: push
+on:
+    workflow_dispatch:
 
 jobs:
   Reporte-de-reclutamiento:
     runs-on: ubuntu-latest
     steps:
       - name: El agente llega a la fortaleza
-        run: |-
+        run: |
           echo "agente ${{ github.actor }}, y el lider de la Legion del Mal."
           echo ""
           echo "Buscar los archivis de la legion del mal"
-          ls -l
+          ls -la
           echo ""
           echo "pero que paso? no hay nada, la fortaleza esta vacia"
-          
+
+      - name: "rainiac desbloquea la bobeda"
+        uses: actions/checkout@v4
+
+      - name: "Ahora si vamos a ver los planes"
+        run: |
+            echo "buscar los archivos de la legion del mal"
+            ls -la
+            echo ""
+            echo "Funciona!!!"
+            echo ""
+            echo "Los planes:"
+            ls planes/
+            echo "Villanos"
+            ls villanos/
+            echo "intelogencia"
+            ls inteligencia/
+
+
