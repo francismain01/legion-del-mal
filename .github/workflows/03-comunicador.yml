@@ -13,10 +13,23 @@ on:
             - "Darkseid"
             - "Sinestro"
             - "Black Manta"
-        
+          
+        Mensaje:
+          description: "Mensaje para el consejo"
+          required: true
+          default: "La mision fue un exito, la fortaleza fue tomada y los planes de la legion estan a salvo"
+      
+        prioridad:
+          description: "Nivel de prioridad"
+          required: true
+          type: choice
+          options:
+            - 🟢 Normal
+            - 🟡 Alta
+            - 🔴 Critica
 jobs:
   transmitir-mensaje:
     runs-on: ubuntu-latest
-  
+
     steps:   
       - uses: actions/checkout@v4
