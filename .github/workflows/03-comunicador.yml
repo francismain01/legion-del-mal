@@ -19,6 +19,17 @@ on:
           required: true
           default: "La mision fue un exito, la fortaleza fue tomada y los planes de la legion estan a salvo"
       
+        cow-character:
+          description: "personaje de historias"
+          required: true
+          type: choice
+          options:
+            - dargon
+            - cheese
+            - elephant2
+            - fox
+            - king
+
         prioridad:
           description: "Nivel de prioridad"
           required: true
@@ -46,7 +57,7 @@ jobs:
           echo ""
           echo "Fecha: $(date -u +"%Y-%m-%d %H:%M:%S UTC") }}"
           echo "_____Mensaje ____"
-          cowsay -f eyes "${{ inputs.mensaje }}"
+          cowsay -f "${{ inputs.cow-character }}" "${{ inputs.mensaje }}"
           echo ""
           echo "___ ${{ inputs.villano }}"
           echo "..."
