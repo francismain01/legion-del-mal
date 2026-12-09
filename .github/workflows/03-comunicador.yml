@@ -31,7 +31,23 @@ jobs:
   transmitir-mensaje:
     runs-on: ubuntu-latest
 
-    steps:   
+    steps:  
+      - name: Instalar el transmitor de la legión
+        run: |
+          echo "Instalando el transmitor de la legión"
+          echo "==============================="
+          echo "     Transmisión interceptada"
+          echo "==============================="
+          echo ""
+          echo "De: ${{ github.villano }}"
+          echo ""
+          echo "Fecha: $(date -u +"%Y-%m-%d %H:%M:%S UTC") }}"
+          echo "_____Mensaje ____"
+          cowsay -f eyes " ${{ inputs.mensaje }}"
+          echo ""
+          echo "___ ${{ inputs.villano }}"
+          echo "..."
+    
       - name: Imprimir inputs
         run: |
           echo "Inputs: "
