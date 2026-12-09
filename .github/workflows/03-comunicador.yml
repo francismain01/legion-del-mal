@@ -33,6 +33,9 @@ jobs:
 
     steps:  
       - name: Instalar el transmitor de la legión
+        run: sudo apt-get install -y cowsay
+
+      - name: Imprimir inputs
         run: |
           echo "Instalando el transmitor de la legión"
           echo "==============================="
@@ -43,15 +46,7 @@ jobs:
           echo ""
           echo "Fecha: $(date -u +"%Y-%m-%d %H:%M:%S UTC") }}"
           echo "_____Mensaje ____"
-          cowsay -f eyes " ${{ inputs.mensaje }}"
+          cowsay -f eyes "${{ inputs.mensaje }}"
           echo ""
           echo "___ ${{ inputs.villano }}"
           echo "..."
-    
-      - name: Imprimir inputs
-        run: |
-          echo "Inputs: "
-          echo ""
-          echo "Villano: ${{ inputs.villano }}"
-          echo "Nivel de prioridad: ${{ inputs.prioridad }}"
-          echo "Mensaje: ${{ inputs.mensaje }}"
