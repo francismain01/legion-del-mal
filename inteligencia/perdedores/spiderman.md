@@ -17,4 +17,8 @@ Ademas de sus enemigos, Spiderman ha tenido que enfrentarse a varios villanos y 
  - Rhino
  - Lizard
  
+ ## Estrategia recomendada
+
+ - Mantener a Spiderman ocupado con distracciones mientras se ejecutan operaciones críticas. Su sentido arácnido lo hace difícil de sorprender, por lo que es esencial planificar cuidadosamente cualquier enfrentamiento.
+ - Evitar enfrentamientos directos a menos que sea absolutamente necesario. Spiderman es extremadamente ágil y fuerte, lo que lo convierte en un oponente formidable en combate cuerpo a cuerpo.
 
