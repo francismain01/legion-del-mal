@@ -1,0 +1,159 @@
+# ╔════════════════════════════════════════════════════════════════════════╗
+# ║  TAG → RELEASE AUTOMÁTICO                                            ║
+# ║  Se dispara cada vez que se crea un tag en el repositorio.           ║
+# ║  Brainiac crea el release automáticamente con:                       ║
+# ║  - Notas de release (changelog): lo que cambió entre versiones       ║
+# ║  - Información de logs del workflow y de git                         ║
+# ╚════════════════════════════════════════════════════════════════════════╝
+
+name: 🏷️ Tag → Release automático
+
+on:
+  push:
+    tags: [ '*' ]
+
+# Permisos: crear releases y escribir contenido del repositorio
+permissions:
+  contents: write
+
+jobs:
+  crear-release:
+    runs-on: ubuntu-latest
+
+    steps:
+      # ------------------------------------------------------------------
+      # 1. Descargar el código del repositorio en el tag creado
+      # ------------------------------------------------------------------
+      - name: 📥 Descargar código del tag
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # necesario para leer el historial de commits entre tags
+
+      # ------------------------------------------------------------------
+      # 2. Obtener datos del tag actual y del tag anterior
+      # ------------------------------------------------------------------
+      - name: 🔎 Obtener información del tag
+        id: tag-info
+        run: |
+          TAG_ACTUAL="${GITHUB_REF#refs/tags/}"
+          echo "tag_actual=$TAG_ACTUAL" >> $GITHUB_OUTPUT
+
+          # Buscar el tag anterior (el más reciente antes del actual)
+          TAG_ANTERIOR=$(git tag --sort=-version:refname | grep -v "^${TAG_ACTUAL}$" | head -n 1)
+          echo "tag_anterior=${TAG_ANTERIOR:-ninguno}" >> $GITHUB_OUTPUT
+
+          echo "🏷️ Tag actual: ${TAG_ACTUAL}"
+          if [ -z "$TAG_ANTERIOR" ]; then
+            echo "📦 No hay tag anterior: este es el primer release."
+          else
+            echo "📦 Tag anterior: ${TAG_ANTERIOR}"
+          fi
+
+      # ------------------------------------------------------------------
+      # 3. Generar changelog: lo que cambió entre el tag anterior y el actual
+      # ------------------------------------------------------------------
+      - name: 📝 Generar changelog (lo que cambió)
+        id: changelog
+        run: |
+          TAG_ACTUAL="${{ steps.tag-info.outputs.tag_actual }}"
+          TAG_ANTERIOR="${{ steps.tag-info.outputs.tag_anterior }}"
+
+          RUTA_CHANGELOG="${{ runner.temp }}/changelog.md"
+
+          {
+            echo "## 🚀 ${TAG_ACTUAL}"
+            echo ""
+            echo "Fecha del release: $(date -u '+%Y-%m-%d %H:%M UTC')"
+            echo ""
+            echo "---"
+            echo ""
+            echo "### 📋 ¿Qué cambió en esta versión?"
+            echo ""
+
+            if [ "$TAG_ANTERIOR" = "ninguno" ] || [ -z "$TAG_ANTERIOR" ]; then
+              # Primer tag: listar todos los commits desde el principio
+              echo "🆕 **Primera versión.** Estos son todos los commits incluidos:"
+              echo ""
+              git log --pretty=format:"- %s (%h) — @%an" --reverse
+            else
+              # Comparar contra el tag anterior
+              echo "Comparación: \`${TAG_ANTERIOR}\` → \`${TAG_ACTUAL}\`"
+              echo ""
+              git log "${TAG_ANTERIOR}...${TAG_ACTUAL}" --pretty=format:"- %s (%h) — @%an" --reverse
+            fi
+
+            echo ""
+            echo "---"
+            echo ""
+            echo "### 📜 Commits detallados"
+            echo ""
+            if [ "$TAG_ANTERIOR" = "ninguno" ] || [ -z "$TAG_ANTERIOR" ]; then
+              git log --pretty=format:"### %h — %s%n  Autor: @%an%n  Fecha: %ad%n" --date=short --reverse
+            else
+              git log "${TAG_ANTERIOR}...${TAG_ACTUAL}" --pretty=format:"### %h — %s%n  Autor: @%an%n  Fecha: %ad%n" --date=short --reverse
+            fi
+          } > "$RUTA_CHANGELOG"
+
+          echo "changelog_path=$RUTA_CHANGELOG" >> $GITHUB_OUTPUT
+
+          echo "📄 Changelog generado:"
+          cat "$RUTA_CHANGELOG"
+
+      # ------------------------------------------------------------------
+      # 4. Recopilar información de logs del workflow y del entorno
+      # ------------------------------------------------------------------
+      - name: 📊 Recopilar logs del entorno
+        id: logs-info
+        run: |
+            {
+            echo "### 📊 Información de logs y entorno"
+            echo ""
+            echo "#### ⚙️ Workflow"
+            echo "- **Workflow:** ${{ github.workflow }}"
+            echo "- **Run ID:** ${{ github.run_id }}"
+            echo "- **Run número:** ${{ github.run_number }}"
+            echo "- **Actor:** ${{ github.actor }}"
+            echo "- **Repositorio:** ${{ github.repository }}"
+            echo "- **SHA del commit:** ${{ github.sha }}"
+            echo "- **Evento:** ${{ github.event_name }}"
+            echo ""
+            echo "#### 🌿 Rama / Ref"
+            echo "- **Ref:** ${{ github.ref }}"
+            echo ""
+            echo "#### 📦 Datos del tag"
+            echo "- **Tag:** ${{ steps.tag-info.outputs.tag_actual }}"
+            echo "- **Tag anterior:** ${{ steps.tag-info.outputs.tag_anterior }}"
+            echo ""
+            echo "#### 📅 Fecha de ejecución"
+            echo "- $(date -u '+%Y-%m-%d %H:%M UTC')"
+            } > "${{ runner.temp }}/logs-info.md"
+
+            cat "${{ runner.temp }}/logs-info.md"
+
+     # ------------------------------------------------------------------
+     # 5. Unir changelog + logs en un solo archivo de notas del release
+     # ------------------------------------------------------------------
+      - name: 📎 Combinar notas del release (changelog + logs)
+        id: release-notes
+        run: |
+               {
+                cat "${{ steps.changelog.outputs.changelog_path }}"
+                echo ""
+                echo ""
+                cat "${{ runner.temp }}/logs-info.md"
+               } > "${{ runner.temp }}/release-notes.md"
+
+                echo "notes_path=${{ runner.temp }}/release-notes.md" >> $GITHUB_OUTPUT
+
+      # ------------------------------------------------------------------
+      # 6. Crear el release en GitHub con las notas generadas
+      # ------------------------------------------------------------------
+      - name: 🚀 Crear release en GitHub
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.tag-info.outputs.tag_actual }}
+          name: "Release ${{ steps.tag-info.outputs.tag_actual }}"
+          body_path: ${{ steps.release-notes.outputs.notes_path }}
+          draft: false
+          prerelease: false
+          generate_release_notes: false
