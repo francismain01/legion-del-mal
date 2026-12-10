@@ -8,8 +8,9 @@
 name: 🤖 Bienvenido Brainiac - Nuevo issue
 
 on:
-  issues:
-    types: [opened]
+  #issues:
+   # types: [opened]
+  workflow_dispatch:
 
 # Permisos mínimos: solo poder escribir comentarios en los issues
 permissions:
@@ -20,17 +21,47 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Brainiac accede al código de la Legión
-        uses: actions/checkout@v4
+      - name: Comentario de bienvenida de Brainiac.
+        uses: actions/github-script@v9.0.0
+        with:
+          script: |
+            const issueNumber = context.payload.issue.number;
+            const issueTitle = context.payload.issue.title;
+            const issuer = context.payload.issue.user.login;
+            const repo = context.repo.repo;
+            const owner = context.repo.owner;
 
-      - name: Brainiac responde al instante al nuevo issue
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
-          ISSUE_NUMBER: ${{ github.event.issue.number }}
-          ISSUE_TITLE: ${{ github.event.issue.title }}
-          ISSUER: ${{ github.event.issue.user.login }}
-        run: |
-         echo "🧠 Brainiac detecta un nuevo issue: #$ISSUE_NUMBER"
-         gh issue comment "$ISSUE_NUMBER" --repo "$REPO" --body "🤖 ¡Hola, @$ISSUER! **Tu issue #$ISSUE_NUMBER — \"$ISSUE_TITLE\" — está siendo revisado por Brainiac** en este mismo momento."
-     
+            console.log(`🧠 Brainiac detecta un nuevo issue: #${issueNumber}`);
+            console.log(`Título del issue: "${issueTitle}"`);
+            console.log(`Creado por: @${issuer}`);
+
+            await github.issues.createComment({
+              owner,
+              repo,
+              issue_number: issueNumber,
+              body: `🤖 ¡Hola, @${issuer}! **Tu issue #${issueNumber} — "${issueTitle}" — está siendo revisado por Brainiac** en este mismo momento.`
+            });
+
+      - name: Notificacion por correo electrónico (opcional)
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: smtp.gmail.com
+          server_port: 587
+          secure: true
+          username: ${{ secrets.MAIL_USERNAME }}
+          password: ${{ secrets.MAIL_PASSWORD }}
+          from: Brainiac Bot <${secrets.MAIL_USERNAME}>
+          to: fernando@gmail.com
+          subject: "Nuevo issue creado en el repositorio"
+          body: "Se ha creado un nuevo issue en el repositorio. Brainiac está revisando el issue."
+          html_body: |
+           <h2>Detalles del issue:</h2>
+           <ul>
+           <li><strong>Número de issue:</strong> #${{ github.repository }}</li>
+             <li><strong>Número de issue:</strong> #${{ github.event.issue.number }}</li>
+             <li><strong>Título:</strong> ${{ github.event.issue.title }}</li>
+             <li><strong>Creado por:</strong> @${{ github.event.issue.user.login }}</li>
+             <li><strong>URL del issue:</strong> <a href="${{ github.event.issue.html_url }}">{{ github.event.issue.html_url }}</a></li>
+           </ul>
+           <hr>
+           <p>Mi intelección es revisar cada issue con cuidado y proporcionar una respuesta útil.</p>
