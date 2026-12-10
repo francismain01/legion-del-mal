@@ -1,0 +1,36 @@
+# ╔══════════════════════════════════════════════════════════╗
+# ║  BIENVENIDA AUTOMÁTICA DE BRAINIAC                      ║
+# ║  Se activa cada vez que alguien crea un nuevo issue.    ║
+# ║  Brainiac responde al instante:                         ║
+# ║  "tu issue está siendo revisado por Brainiac".          ║
+# ╚══════════════════════════════════════════════════════════╝
+
+name: 🤖 Bienvenido Brainiac - Nuevo issue
+
+on:
+  issues:
+    types: [opened]
+
+# Permisos mínimos: solo poder escribir comentarios en los issues
+permissions:
+  issues: write
+
+jobs:
+  brainiac-responde:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Brainiac accede al código de la Legión
+        uses: actions/checkout@v4
+
+      - name: Brainiac responde al instante al nuevo issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUER: ${{ github.event.issue.user.login }}
+        run: |
+         echo "🧠 Brainiac detecta un nuevo issue: #$ISSUE_NUMBER"
+         gh issue comment "$ISSUE_NUMBER" --repo "$REPO" --body "🤖 ¡Hola, @$ISSUER! **Tu issue #$ISSUE_NUMBER — \"$ISSUE_TITLE\" — está siendo revisado por Brainiac** en este mismo momento."
+     
